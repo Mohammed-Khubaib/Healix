@@ -1,0 +1,11 @@
+const String appIcon = 'assets/icons/app_logo.svg';
+const String noWifi = 'assets/icons/no_wifi.svg';
+const String secure = 'assets/icons/secure.svg';
+const String doctor = 'assets/icons/doctor.svg';
+const String assistant = 'assets/icons/assistant.svg';
+const String others = 'assets/icons/others.svg';
+const String patient = 'assets/icons/patient.svg';
+const String male = 'assets/icons/male.svg';
+const String female = 'assets/icons/female.svg';
+const String cross = 'assets/icons/cross.svg';
+const String delete = 'assets/icons/delete.svg';
