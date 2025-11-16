@@ -323,10 +323,10 @@ class _AddProfileScreenState extends State<AddProfileScreen> {
                         ),
                       ),
                       const SizedBox(width: 8),
-                      Icon(
-                        Icons.emoji_objects_outlined,
-                        color: Colors.orange,
-                        size: 18,
+                      SvgPicture.asset(
+                        delete, // Use trash icon if you have one, or replace with Icon(Icons.delete)
+                        width: 24,
+                        height: 24,
                       ),
                     ],
                   ),

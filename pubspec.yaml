@@ -37,8 +37,10 @@ dependencies:
   flutter_svg: ^2.2.1
   google_fonts: ^6.3.2
   smooth_page_indicator: ^1.2.1
+  dotted_border: ^3.1.0
   local_auth: ^2.3.0
-
+  sqflite: ^2.4.2
+  path: ^1.9.1
 dev_dependencies:
   flutter_test:
     sdk: flutter

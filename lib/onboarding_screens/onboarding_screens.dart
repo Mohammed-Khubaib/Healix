@@ -3,6 +3,7 @@ import 'package:healix/configs/settings/constants/constants.dart';
 import 'package:healix/configs/themes/colors.dart';
 import 'package:healix/onboarding_screens/addProfileScreen.dart';
 import 'package:healix/onboarding_screens/template.dart';
+import 'package:healix/services/database_services.dart';
 import 'package:local_auth/local_auth.dart';
 
 class OnboardingScreens extends StatefulWidget {
@@ -133,18 +134,19 @@ class _OnboardingScreensState extends State<OnboardingScreens> {
                   screenIcon: appIcon,
                   highlightedTextColor: Clrs.green,
                   needClinicSetupForm: true,
-                  onClinicSetupForm: (clinicName, country, speciality) {
-                    print(
-                      'Clinic: $clinicName, Country: $country, Speciality: $speciality',
+                  onClinicSetupForm: (clinicName, country, speciality) async {
+                    // Save to database FIRST
+                    await DatabaseServices.instance.addClinic({
+                      DatabaseServices.instance.clinicName: clinicName,
+                      DatabaseServices.instance.clinicCountry: country,
+                      DatabaseServices.instance.clinicSpecialty: speciality,
+                    });
+
+                    // THEN navigate to next page
+                    _controller.nextPage(
+                      duration: const Duration(milliseconds: 300),
+                      curve: Curves.easeIn,
                     );
-                    if (clinicName.isNotEmpty &&
-                        country.isNotEmpty &&
-                        speciality.isNotEmpty) {
-                      _controller.nextPage(
-                        duration: const Duration(milliseconds: 300),
-                        curve: Curves.easeIn,
-                      );
-                    }
                   },
                 ),
               ),

@@ -21,6 +21,7 @@ class Clrs {
   static const Color lightGreen = Color(0xFFC7FADA);
   static const Color lightRed = Color(0xFFFFD6D9);
   static const Color lightYellow = Color(0xFFFFF3C4);
+  static const Color lightPink = Color(0xFFFFC8D8);
 
   // other system colors
   static const Color defaultAppIconGrey = Color.fromRGBO(174, 186, 193, 1.0);

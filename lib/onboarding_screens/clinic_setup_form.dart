@@ -2,7 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:healix/configs/themes/colors.dart';
 
 class ClinicSetupForm extends StatefulWidget {
-  final void Function(String clinicName, String country, String speciality)
+  final Future<void> Function(
+    String clinicName,
+    String country,
+    String speciality,
+  )
   onSubmit;
 
   const ClinicSetupForm({super.key, required this.onSubmit});
@@ -32,21 +36,48 @@ class _ClinicSetupFormState extends State<ClinicSetupForm> {
     'Neurology',
   ];
 
-  void _submitForm() {
-    if (_clinicNameController.text.isEmpty ||
-        _countryController.text.isEmpty ||
-        _specialityController.text.isEmpty) {
+  void _submitForm() async {
+    final clinicName = _clinicNameController.text.trim();
+    final country = _countryController.text.trim();
+    final speciality = _specialityController.text.trim();
+
+    if (clinicName.isEmpty || country.isEmpty || speciality.isEmpty) {
       ScaffoldMessenger.of(
         context,
       ).showSnackBar(const SnackBar(content: Text('Please fill all fields')));
       return;
     }
 
-    widget.onSubmit(
-      _clinicNameController.text,
-      _countryController.text,
-      _specialityController.text,
-    );
+    try {
+      // Show loading indicator (optional but improves UX)
+      // You could also disable the button during save
+
+      await widget.onSubmit(clinicName, country, speciality);
+
+      // ✅ SUCCESS: Show success snackbar
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            'Clinic "$clinicName" created successfully!\n'
+            '📍 $country • 🩺 $speciality',
+          ),
+          backgroundColor: Colors.green,
+          duration: const Duration(seconds: 3),
+        ),
+      );
+
+      // Optional: Clear the form after success (only if you stay on the screen)
+      // But since you navigate away, this may not be needed
+    } catch (e) {
+      // ❌ ERROR: Show error snackbar
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('Failed to save clinic: ${e.toString()}'),
+          backgroundColor: Colors.red,
+          duration: const Duration(seconds: 4),
+        ),
+      );
+    }
   }
 
   @override

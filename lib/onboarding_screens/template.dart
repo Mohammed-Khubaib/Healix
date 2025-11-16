@@ -20,7 +20,7 @@ class TemplateConfig {
   final VoidCallback? onForwardButtonPressed;
   final VoidCallback? onBiometricButtonPressed;
   final VoidCallback? onAddButtonPressed;
-  final void Function(String, String, String)? onClinicSetupForm;
+  final Future<void> Function(String, String, String)? onClinicSetupForm;
 
   const TemplateConfig({
     required this.title,
