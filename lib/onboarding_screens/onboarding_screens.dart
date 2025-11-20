@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:healix/configs/settings/constants/constants.dart';
 import 'package:healix/configs/themes/colors.dart';
+import 'package:healix/home_gate.dart';
+import 'package:healix/main_app_shell.dart';
 import 'package:healix/onboarding_screens/addProfileScreen.dart';
 import 'package:healix/onboarding_screens/template.dart';
 import 'package:healix/services/database_services.dart';
@@ -100,7 +102,7 @@ class _OnboardingScreensState extends State<OnboardingScreens> {
                       if (canAuthenticateWithBiometrics) {
                         final bool didAuthenticate = await _auth.authenticate(
                           localizedReason:
-                              'Authenticate, please authenticate to access the Healix app',
+                              'Authenticate to access the Healix app',
                           options: const AuthenticationOptions(
                             biometricOnly: false,
                             stickyAuth: true,
@@ -111,17 +113,46 @@ class _OnboardingScreensState extends State<OnboardingScreens> {
                           setState(() {
                             _isAuthenticated = true;
                           });
-                          _controller.nextPage(
-                            duration: const Duration(milliseconds: 300),
-                            curve: Curves.easeIn,
-                          );
+
+                          // 🔍 CHECK IF CLINIC ALREADY EXISTS
+                          final db = DatabaseServices.instance;
+                          final clinicExists = await db.clinicExists();
+
+                          if (clinicExists) {
+                            // ✅ Go directly to MainAppShell
+                            Navigator.pushReplacement(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => const MainAppShell(),
+                              ),
+                            );
+                          } else {
+                            // ❌ Show clinic creation screen
+                            _controller.nextPage(
+                              duration: const Duration(milliseconds: 300),
+                              curve: Curves.easeIn,
+                            );
+                          }
                         }
                       }
                     } else {
-                      _controller.nextPage(
-                        duration: const Duration(milliseconds: 300),
-                        curve: Curves.easeIn,
-                      );
+                      // Already authenticated — check clinic and redirect
+                      final db = DatabaseServices.instance;
+                      final clinicExists = await db.clinicExists();
+
+                      if (clinicExists) {
+                        Navigator.pushReplacement(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => const MainAppShell(),
+                          ),
+                        );
+                      } else {
+                        _controller.nextPage(
+                          duration: const Duration(milliseconds: 300),
+                          curve: Curves.easeIn,
+                        );
+                      }
                     }
                   },
                 ),
@@ -143,91 +174,18 @@ class _OnboardingScreensState extends State<OnboardingScreens> {
                     });
 
                     // THEN navigate to next page
-                    _controller.nextPage(
-                      duration: const Duration(milliseconds: 300),
-                      curve: Curves.easeIn,
-                    );
-                  },
-                ),
-              ),
-
-              // Page 4: Add Doctor Profile
-              Template(
-                config: TemplateConfig(
-                  title: 'List of Doctors in your',
-                  screenIcon: doctor,
-                  highlightedTextColor: Clrs.yellow,
-                  highlightedText: 'Clinic',
-                  needForwardButton: true,
-                  needAddButton: true,
-                  onForwardButtonPressed: () {
-                    // Action on forward button press
-                    _controller.nextPage(
-                      duration: const Duration(milliseconds: 300),
-                      curve: Curves.easeIn,
-                    );
-                  },
-                ),
-              ),
-              Template(
-                config: TemplateConfig(
-                  title: 'List of Assistants in your',
-                  screenIcon: assistant,
-                  highlightedTextColor: Clrs.pink,
-                  highlightedText: 'Clinic',
-                  needForwardButton: true,
-                  needAddButton: true,
-                  onForwardButtonPressed: () {
-                    // Action on forward button press
-                    _controller.nextPage(
-                      duration: const Duration(milliseconds: 300),
-                      curve: Curves.easeIn,
-                    );
-                  },
-                ),
-              ),
-              Template(
-                config: TemplateConfig(
-                  title: 'List of Technicians in your',
-                  screenIcon: others,
-                  highlightedTextColor: Clrs.blue,
-                  highlightedText: 'Clinic',
-                  needForwardButton: true,
-                  needAddButton: true,
-                  onForwardButtonPressed: () {
-                    // Action on forward button press
-                    _controller.nextPage(
-                      duration: const Duration(milliseconds: 300),
-                      curve: Curves.easeIn,
-                    );
-                  },
-                ),
-              ),
-              Template(
-                config: TemplateConfig(
-                  title: 'List of Patients in your',
-                  screenIcon: patient,
-                  highlightedTextColor: Clrs.green,
-                  highlightedText: 'Clinic',
-                  needForwardButton: true,
-                  needAddButton: true,
-                  onForwardButtonPressed: () {
-                    // Action on forward button press
-                    _controller.nextPage(
-                      duration: const Duration(milliseconds: 300),
-                      curve: Curves.easeIn,
-                    );
-                  },
-                  onAddButtonPressed: () {
-                    Navigator.push(
+                    Navigator.pushReplacement(
                       context,
                       MaterialPageRoute(
-                        builder: (context) => const AddProfileScreen(),
+                        builder: (context) => const MainAppShell(),
                       ),
                     );
                   },
                 ),
               ),
+
+              // // Page 4: Dashboard
+              // HomeGate(),
             ],
           ),
         ],

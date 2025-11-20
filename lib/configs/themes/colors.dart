@@ -15,6 +15,7 @@ class Clrs {
   static const Color pink = Color.fromRGBO(230, 64, 114, 1.0);
   static const Color blue = Color.fromRGBO(83, 189, 235, 1.0);
   static const Color yellow = Color.fromRGBO(248, 189, 0, 1.0);
+  static const Color purple = Color(0xFFA440E6);
 
   // Light Colors
   static const Color lightBlue = Color(0xFFC4ECFD);
@@ -22,6 +23,7 @@ class Clrs {
   static const Color lightRed = Color(0xFFFFD6D9);
   static const Color lightYellow = Color(0xFFFFF3C4);
   static const Color lightPink = Color(0xFFFFC8D8);
+  static const Color lightPurple = Color(0xFFD5B3FF);
 
   // other system colors
   static const Color defaultAppIconGrey = Color.fromRGBO(174, 186, 193, 1.0);

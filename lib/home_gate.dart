@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:healix/home.dart';
+import 'package:healix/main_app_shell.dart';
 
 import 'package:healix/onboarding_screens/onboarding_screens.dart';
 import 'package:healix/services/database_services.dart'; // your current screen
@@ -44,7 +45,7 @@ class _HomeGateState extends State<HomeGate> {
         MaterialPageRoute(
           builder: (context) => _shouldShowOnboarding
               ? const OnboardingScreens()
-              : const Home(), // your real home screen
+              : const MainAppShell(), // your real home screen
         ),
       );
     });
